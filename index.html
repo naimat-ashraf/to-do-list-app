@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Todo App - Replica</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Hero / Header -->
+  <div class="hero">
+    <h1>Todo App</h1>
+  </div>
+
+  <!-- Main app container -->
+  <main class="container">
+  <div class="task-area-box">
+
+    <div class="tabs" role="tablist">
+      <button class="tab tab--active" data-filter="today">Today</button>
+      <button class="tab" data-filter="pending">Pending</button>
+      <button class="tab" data-filter="overdue">Overdue</button>
+    </div>
+
+    <div class="header-row">
+      <div class="title">Tasks</div>
+      <button class="add-btn" id="openAdd">＋ Add Task</button>
+    </div>
+
+    <section id="taskList" class="task-list">
+      <!-- tasks render here -->
+    </section>
+
+    <div class="completed">Completed ▲</div>
+
+  </div>
+</main>
+
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-backdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Add Task</h3>
+      <p class="hint">Use the form to add or edit tasks. Due date is optional.</p>
+
+      <div class="form-row">
+        <div class="col">
+          <label for="taskInput">Task</label>
+          <input id="taskInput" class="input" placeholder="Task title...">
+        </div>
+        <div class="col">
+          <label for="dueInput">Due</label>
+          <input id="dueInput" type="date" class="input">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="col">
+          <label for="prioritySelect">Priority</label>
+          <select id="prioritySelect" class="select">
+            <option value="low">Low Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="high">High Priority</option>
+          </select>
+        </div>
+        <div class="col">
+          <label for="notes">Notes</label>
+          <input id="notes" class="input" placeholder="Notes (optional)">
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn--muted" id="cancelBtn" type="button">Cancel</button>
+        <button class="btn btn--primary" id="saveBtn" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
